@@ -1,0 +1,142 @@
+<main>
+  <header>
+    <div>
+      <h1>
+        hi, i’m <span>{{ profile.name }}</span
+        ><b>.</b>
+      </h1>
+      <p>
+        Full-stack product engineer at <a href="https://www.dbs.com/">DBS</a> in Singapore. I build
+        identity platforms and FX trading tools.
+      </p>
+      <nav aria-label="Contact">
+        <a [href]="'mailto:' + profile.email">Email<span aria-hidden="true">↗</span></a>
+        @for (link of profile.links; track link.url) {
+          <a [href]="link.url">{{ link.label }}<span aria-hidden="true">↗</span></a>
+        }
+      </nav>
+    </div>
+    <svg
+      class="city"
+      viewBox="0 0 260 190"
+      role="img"
+      aria-label="Singapore’s Marina Bay at sunset"
+    >
+      <defs>
+        <pattern id="windows" width="5" height="6" patternUnits="userSpaceOnUse">
+          <path d="M1 1v3" stroke="#73828a" stroke-width="1.4" />
+        </pattern>
+        <pattern id="ribs" width="4" height="5" patternUnits="userSpaceOnUse">
+          <path d="M0 0v5" stroke="#435462" stroke-width="1.6" />
+        </pattern>
+      </defs>
+      <circle cx="143" cy="84" r="58" fill="#ee8a61" />
+      <g fill="none" stroke="#b9c1c2" stroke-linecap="round" stroke-width="1.3">
+        <path d="M14 53h53M39 47h44M51 41h10M196 34h34m-25-5h10M7 97h26" />
+        <circle cx="214" cy="103" r="27" />
+        <circle cx="214" cy="103" r="24" />
+        <path d="m204 145 10-42 10 42m-10-67v52m-27-27h54m-46-19 38 38m0-38-38 38" />
+      </g>
+      <g fill="#dce1df">
+        <path
+          d="M10 144v-23h7v-15h9v12h10V91h11v14h10V86h9v22h7V76h10v32h5V89h12v55zm144 0V96h7v-9h10v21h13v-8h10v26h9v-11h6v29z"
+        />
+      </g>
+      <g
+        stroke="#142a3a"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        stroke-width="1.6"
+        fill="#fffefa"
+      >
+        <path
+          d="M23 145v-34h12v34m0-1V86l11-6v64m0 0V68h12v76m0-1V94h12v49m1-1v-33h11v33M52 68V56"
+        />
+        <path fill="url(#windows)" d="M35 144V86l11-6v64m0 0V68h12v76m0-1V94h12v49" />
+        <path d="M42 113h16v31H42zm-24 31v-17h14v17" />
+        <path
+          d="M78 144Q96 111 91 62h19l4 82zm40 0q15-32 10-82h18l6 82zm38 0q14-33 9-82h18l7 82z"
+        />
+        <path
+          fill="url(#ribs)"
+          d="M92 144q13-35 8-82h10l4 82zm38 0q12-35 7-82h9l6 82zm38 0q12-35 6-82h9l7 82z"
+        />
+        <path d="M78 57q52-8 123-4l-11 9-99 3q-9-1-13-8Z" />
+        <path fill="#142a3a" d="m81 59 115-3-6 5-99 4z" />
+        <path d="M87 55v-4m4 3v-6m4 6v-4m59 2v-4m4 4v-5m5 5v-4M12 145h235" />
+        <path d="M64 145v-8q10-10 22 0h20q12-9 25 0h37v8z" />
+        <path
+          d="M192 144v-8q-14-5-18-19 11 1 18 8-3-8 1-16 7 4 9 15 7-12 19-13-1 10-8 16l16-4q-3 10-19 14v7z"
+        />
+        <path d="M192 125l7 10 3-11m11 3-9 9M49 145v-9m-6-2q5-7 12 0M233 145v-8m-5-2q5-7 10 0" />
+        <path fill="none" d="M82 28q4-1 7 4 1-5 7-6m-34 3q3-1 5 2 1-3 5-4m118-10q4 0 6 4 2-5 7-5" />
+      </g>
+      <path
+        stroke="#88969f"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        d="M24 151h43m-24 7h51m-28 7h16m79-13h63m-43 7h20m-57 7h24m-88 6h16m-18-21h26"
+      />
+      <path
+        stroke="#e07751"
+        stroke-linecap="round"
+        stroke-width="2.4"
+        d="M116 152h33m-51 6h34m6 1h17m-49 6h30m-18 7h10"
+      />
+    </svg>
+  </header>
+  <section aria-labelledby="work">
+    <h2 id="work">selected work</h2>
+    @for (item of projects; track item.title) {
+      <details>
+        <summary>
+          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+            @switch (item.icon) {
+              @case ('exchange') {
+                <path d="M3 8h17l-5-5M21 16H4l5 5" />
+              }
+              @case ('key') {
+                <path d="M14 14a6 6 0 1 0-4-4l-8 8v4h5v-3h3v-2z" />
+                <circle cx="16.5" cy="7.5" r="1" />
+              }
+              @default {
+                <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+              }
+            }
+          </svg>
+          <strong>{{ item.title }}</strong>
+          <span class="plus" aria-hidden="true"></span>
+          <span class="excerpt"
+            >{{ item.summary }}<em>{{ item.impact }}</em
+            >{{ item.suffix }}</span
+          >
+        </summary>
+        <div class="more">
+          <p>{{ item.detail }}</p>
+          <p class="stack">{{ item.stack }}</p>
+        </div>
+      </details>
+    }
+  </section>
+  <section aria-labelledby="experience">
+    <h2 id="experience">experience</h2>
+    <ol>
+      @for (job of roles; track job.start) {
+        <li>
+          <strong>{{ job.company }}</strong>
+          <span class="dates">{{ job.start }} – {{ job.end || 'present' }}</span>
+          <span class="role">{{ job.role }}</span>
+        </li>
+      }
+    </ol>
+  </section>
+  <footer>
+    <p>I used to build prototypes with 3D printers. Now I build software for banks.</p>
+    <div>
+      <a [href]="'mailto:' + profile.email">let’s talk <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/jasonkng/resume"
+        >built with Angular <span aria-hidden="true">↗</span></a
+      >
+    </div>
+  </footer>
+</main>
